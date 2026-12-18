@@ -89,7 +89,7 @@ node --test Scripts/test_amap_module.cjs
 
 各家 2026-11-01 抓取的版本：
 
-- 可莉 Amap_remove_ads（2026-10-20，[镜像](https://github.com/KIDA-MNESIA/gadgets/blob/main/module/kelee/Amap_remove_ads.sgmodule)）
+- 可莉 Amap_remove_ads（2026-10-20，[镜像](https://github.com/yescomputer/gadgets/blob/main/module/kelee/Amap_remove_ads.sgmodule)）
 - [ddgksf2013（墨鱼）AmapAds](https://github.com/ddgksf2013/Rewrite/blob/master/AdBlock/AmapAds.conf)（2025-12-06）、[amdc.js](https://github.com/ddgksf2013/Scripts/blob/master/amdc.js)（2025-09-06）：广告归因、打车页提示条、AMDC 的 UA 写法。他的 `amap.js` 是加密混淆的，没有引用，同一批接口改用可莉的 jq 写法
 - [zirawell amap](https://github.com/zirawell/R-Store/blob/main/Rule/Surge/Adblock/App/G/%E9%AB%98%E5%BE%B7%E5%9C%B0%E5%9B%BE/amap.sgmodule)（2026-05-09）
 - [Jard1n 高德模块](https://github.com/Jard1n/VPN_Tool/blob/main/Surge/Module/Amap.sgmodule)、[BlackSpacee（RuCu6 / kokoryh 规则）](https://github.com/BlackSpacee/Surge/blob/main/Module/AdBlock/aMap.sgmodule)：AMDC 规则

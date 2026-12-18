@@ -15,7 +15,7 @@
  * 在首页面板上点按即可运行。
  */
 
-const SCRIPT_VERSION = "2026-09-25.s6";
+const SCRIPT_VERSION = "2026-12-18.s7";
 const TIMEOUT = 8; // 秒。$httpClient 的 timeout 单位是秒
 
 // OpenAI 和 Anthropic 都不提供服务的地区（两家名单的交集，不是完整名单）
@@ -138,9 +138,13 @@ const DC_RE = new RegExp([
       if (!res.status || res.status >= 500) return "❌ 连不上";
       const body = String(res.body || "");
       const region = (body.match(/,2,1,200,"([A-Z]{3})"/) || [])[1];
-      // 页面里带 45631641,null,true 表示当前地区可用
-      if (body.includes("45631641,null,true")) return region ? `${region} ✅` : "✅ 支持";
-      if (/not (currently )?(available|supported) in your (country|region)/i.test(body)) return "❌ 地区不支持";
+      // 兼容旧数组 [...,45631641,null,true,...] 和新版 JSON {...,"45631641":true,...}（引号可能转义），仅匹配结构边界且排除明确 false
+      const hasAvailFlag = /(?:[\[,]\s*45631641\s*,\s*null\s*,\s*true(?=\s*[\],])|[\{,]\s*(\\)?"45631641\1"\s*:\s*true(?=\s*[\},]))/.test(body);
+      const hasFalseFlag = /(?:[\[,]\s*45631641\s*,\s*null\s*,\s*false(?=\s*[\],])|[\{,]\s*(\\)?"45631641\1"\s*:\s*false(?=\s*[\},]))/.test(body);
+      if (hasAvailFlag && !hasFalseFlag) return region ? `${region} ✅` : "✅ 支持";
+      if (/not (?:currently )?(?:available|supported) in your (?:country|region)|(?:暂)?(?:不支持|不可用|无法使用)[^。！？；，,!?;.<>\r\n]{0,16}所在的?(?:国家|地区)|所在的?(?:国家|地区)(?:[^。！？；，,!?;.<>\r\n]{0,16}|[^。！？；，,!?;.<>\r\n]{0,6}[，,]\s*Gemini\s*(?:目前)?)(?:暂)?(?:不支持|不可用|无法使用)/i.test(body)) {
+        return "❌ 地区不支持";
+      }
       return "⚠️ 未确认";
     } catch (_) { return "❌ 连不上"; }
   }

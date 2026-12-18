@@ -1,5 +1,5 @@
 # NAME: Gemini / Google AI
-# 整理自 v2fly/domain-list-community 的 google-deepmind 列表（2026-09-25）
+# 整理自 v2fly/domain-list-community 的 google-deepmind 列表（2026-12-18）
 # 只收 Google AI 相关域名。以前的 googleapis.com、googleusercontent.com 整段后缀
 # 会把 YouTube、Google Play、地图等请求也分到这里，已去掉。
 
@@ -8,6 +8,8 @@ DOMAIN-SUFFIX,gemini.google.com
 DOMAIN-SUFFIX,gemini.google
 DOMAIN-SUFFIX,gemini.gstatic.com
 DOMAIN-SUFFIX,bard.google.com
+DOMAIN,geminiweb-pa.clients.google.com
+DOMAIN,geminiweb-pa.clients6.google.com
 
 # Gemini API / AI Studio
 DOMAIN-SUFFIX,generativelanguage.googleapis.com
@@ -19,14 +21,24 @@ DOMAIN-SUFFIX,aistudio.google.com
 DOMAIN-SUFFIX,ai.studio
 DOMAIN-SUFFIX,makersuite.google.com
 DOMAIN-SUFFIX,generativeai.google
+DOMAIN,alkalicore-pa.clients.google.com
 DOMAIN,alkalicore-pa.clients6.google.com
+DOMAIN,alkalimakersuite-pa.clients.google.com
 DOMAIN,alkalimakersuite-pa.clients6.google.com
+DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
+
+# Gemini / Google Workspace
+DOMAIN,appsgenaiserver-pa.clients.google.com
+DOMAIN,appsgenaiserver-pa.clients6.google.com
+DOMAIN,appsgenaiserver-pa.googleapis.com
 
 # Gemini Code Assist / Android Studio
 DOMAIN,cloudaicompanion.googleapis.com
 DOMAIN,cloudcode-pa.googleapis.com
 DOMAIN,daily-cloudcode-pa.googleapis.com
+DOMAIN,aicode.clients.google.com
+DOMAIN,aicode.clients6.google.com
 DOMAIN-SUFFIX,aicode.googleapis.com
 DOMAIN-SUFFIX,aida.googleapis.com
 
@@ -37,6 +49,7 @@ DOMAIN-SUFFIX,notebook.google.com
 DOMAIN-SUFFIX,notebook.google
 DOMAIN,notebooklm-pa.googleapis.com
 DOMAIN,notebooklm.googleapis.com
+DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
 
 # Google Labs / Flow / Jules / Opal / Stitch / Antigravity
 DOMAIN-SUFFIX,labs.google
@@ -50,10 +63,18 @@ DOMAIN-SUFFIX,opal.google
 DOMAIN-SUFFIX,opal.google.com
 DOMAIN-SUFFIX,stitch.withgoogle.com
 DOMAIN-SUFFIX,antigravity.google
+DOMAIN-SUFFIX,antigravity.google.com
 DOMAIN-SUFFIX,antigravity-unleash.goog
 DOMAIN,antigravity-pa.googleapis.com
 DOMAIN,antigravity.googleapis.com
+DOMAIN,antigravity.static.usercontent.goog
 
 # DeepMind
 DOMAIN-SUFFIX,deepmind.com
 DOMAIN-SUFFIX,deepmind.google
+
+# Gemma
+DOMAIN-SUFFIX,gemma.ai
+
+# Google Search AI Mode
+DOMAIN-SUFFIX,g.ai

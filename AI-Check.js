@@ -68,9 +68,11 @@ async function checkGemini() {
 
   const body = String(res.body || "");
   const region = (body.match(/,2,1,200,"([A-Z]{3})"/) || [])[1] || "";
-  // 页面里带 45631641,null,true 表示当前地区可用
-  if (body.includes("45631641,null,true")) return { label: "✅ 可用", region };
-  if (/not (currently )?(available|supported) in your (country|region)|所在的?(国家|地区)/i.test(body)) {
+  // 兼容旧数组 [...,45631641,null,true,...] 和新版 JSON {...,"45631641":true,...}（引号可能转义），仅匹配结构边界且排除明确 false
+  const hasAvailFlag = /(?:[\[,]\s*45631641\s*,\s*null\s*,\s*true(?=\s*[\],])|[\{,]\s*(\\)?"45631641\1"\s*:\s*true(?=\s*[\},]))/.test(body);
+  const hasFalseFlag = /(?:[\[,]\s*45631641\s*,\s*null\s*,\s*false(?=\s*[\],])|[\{,]\s*(\\)?"45631641\1"\s*:\s*false(?=\s*[\},]))/.test(body);
+  if (hasAvailFlag && !hasFalseFlag) return { label: "✅ 可用", region };
+  if (/not (?:currently )?(?:available|supported) in your (?:country|region)|(?:暂)?(?:不支持|不可用|无法使用)[^。！？；，,!?;.<>\r\n]{0,16}所在的?(?:国家|地区)|所在的?(?:国家|地区)(?:[^。！？；，,!?;.<>\r\n]{0,16}|[^。！？；，,!?;.<>\r\n]{0,6}[，,]\s*Gemini\s*(?:目前)?)(?:暂)?(?:不支持|不可用|无法使用)/i.test(body)) {
     return { label: "❌ 地区不支持", region };
   }
   return { label: "⚠️ 未确认", region, note: "页面里没有可用标记" };

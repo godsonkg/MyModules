@@ -107,7 +107,7 @@ node --test Scripts/test_chelaile_ads.cjs
 各家 2026-11-01 抓取的版本：
 
 - [CaoXiaoMann 车来了模块](https://github.com/CaoXiaoMann/XiaoMan/blob/main/Surge/Scripts/CheLaiLe/CheLaiLe.sgmodule)（2026-11-01，含 7.6.6 / 7.6.7 抓包说明）：域名规则主要来源
-- 可莉 Chelaile_remove_ads（2026-10-02，[镜像](https://github.com/KIDA-MNESIA/gadgets/blob/main/module/kelee/Chelaile_remove_ads.sgmodule)）：空数据格式、首页入口、配置清洗字段
+- 可莉 Chelaile_remove_ads（2026-10-02，[镜像](https://github.com/yescomputer/gadgets/blob/main/module/kelee/Chelaile_remove_ads.sgmodule)）：空数据格式、首页入口、配置清洗字段
 - [ddgksf2013 CheLaiLeAds](https://github.com/ddgksf2013/Rewrite/blob/master/AdBlock/CheLaiLeAds.conf)（2025-10-09）：线路详情页信息流、IP 直连地址
 - [chikacya CheLaiLeBlockAD](https://github.com/chikacya/anywhere-rules/blob/main/modules/CheLaiLeBlockAD.amod)：`124.71.153.172` 上的配置接口
 - [Zz1xuan Chelaile](https://github.com/Zz1xuan/ONE/blob/main/Rewrite/AdBlock/Chelaile.conf)（2026-05-17 HAR）：`web.chelaile.net.cn/api/bus-side/appToggle`

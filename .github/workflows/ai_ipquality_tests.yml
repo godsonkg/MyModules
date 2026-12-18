@@ -1,0 +1,17 @@
+name: AI and IPQuality tests
+on:
+  pull_request:
+    paths: ['AI-Check.js', 'Scripts/ipquality_surge.js', 'Scripts/test_ai_ipquality.cjs', '.github/workflows/ai_ipquality_tests.yml']
+  push:
+    paths: ['AI-Check.js', 'Scripts/ipquality_surge.js', 'Scripts/test_ai_ipquality.cjs', '.github/workflows/ai_ipquality_tests.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: node --test Scripts/test_ai_ipquality.cjs

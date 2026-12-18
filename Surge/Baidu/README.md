@@ -79,4 +79,4 @@ r1 装上后打开百度仍有京东弹窗。请求记录里，弹窗出现时 `
 - [fmz200 百度模块](https://github.com/fmz200/wool_scripts/blob/main/Surge/module/split/partB/Baidu.sgmodule)
 - [zirawell 全 App 重写合集](https://github.com/zirawell/R-Store/blob/main/Rule/QuanX/Adblock/All/rewrite/appAdRewrite.conf)（“百度系 - BAIDU”一节）
 - [KiceHub 百度系](https://github.com/KiceHub/QX/blob/main/Rewrite/baidu.conf)（HTTPDNS 地址）
-- [可莉 百度网页去广告](https://github.com/KIDA-MNESIA/gadgets/blob/main/module/kelee/BaiduSearchWebpage_remove_ads.sgmodule)（镜像）
+- [可莉 百度网页去广告](https://github.com/yescomputer/gadgets/blob/main/module/kelee/BaiduSearchWebpage_remove_ads.sgmodule)（镜像）

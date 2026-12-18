@@ -74,7 +74,7 @@ https://raw.githubusercontent.com/godsonkg/MyModules/main/Surge/Fanqie/Fanqie_Li
 - [FanQieNovel 源文件](https://github.com/zqzess/rule_for_quantumultX/blob/master/QuantumultX/rewrite/FanQieNovel.qxrewrite)（快照 `9307684c73c474be442e602d5f55d5ba05633518`）
 - [zqzess Surge 模块](https://github.com/zqzess/rule_for_quantumultX/blob/master/Surge/Module/FanQieNovel.sgmodule)
 - [zirawell 番茄模块](https://github.com/zirawell/R-Store/blob/main/Rule/Surge/Adblock/App/F/%E7%95%AA%E8%8C%84%E5%B0%8F%E8%AF%B4/fanqie.sgmodule)
-- [可莉番茄模块](https://github.com/Masamisuki/Tool/blob/main/iKeLee/%E7%95%AA%E8%8C%84%E5%B0%8F%E8%AF%B4%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule)
+- [可莉番茄模块](https://github.com/yescomputer/gadgets/blob/main/module/kelee/DragonRead_remove_ads.sgmodule)
 - [最初参考的模块](https://yfamilys.com/module/fanqie.module)
 - [番茄广告过滤规则](https://github.com/changzhaoCZ/fqnovel-adrules)
 - Surge 手册：[MITM](https://manual.nssurge.com/http/mitm.html)、[URL 重写](https://manual.nssurge.com/http/url-rewrite.html)
