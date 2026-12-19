@@ -30,11 +30,13 @@
   "reference_updated_at": "2026-12-10",
   "reference_status": "第三方参考价已与本轮官方调价同步",
   "reference_state": "synced",
-  "official_status": "ok",
+  "official_status": "degraded",
   "latest_notice": {
     "url": "https://drc.gd.gov.cn/spjg/content/post_4992291.html",
     "date": "2026-12-10",
     "title": "2026年12月10日成品油价格不作调整",
     "adjusted": false
-  }
+  },
+  "last_attempt_at": "2026-12-19",
+  "update_message": "官方核对失败，显示上次成功数据"
 }
