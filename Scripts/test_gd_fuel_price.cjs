@@ -11,7 +11,7 @@ function snapshot() {
     items: [{name:'92#',price:8.91},{name:'95#',price:9.65},{name:'98#',price:11.65},{name:'0# 柴油',price:8.6}] };
 }
 
-async function run({data = snapshot(), cache, manual = true, error = false, qx = false, failFirst = false, source} = {}) {
+async function run({data = snapshot(), cache, manual = true, error = false, qx = false, failFirst = false, source, noClearTimeout = false} = {}) {
   const store = {};
   if (cache) { store.gd_fuel_cache = JSON.stringify(cache); store.gd_fuel_cache_time = String(Date.now()/1000); }
   let calls = 0, done = 0;
@@ -22,6 +22,10 @@ async function run({data = snapshot(), cache, manual = true, error = false, qx =
     $persistentStore: {read:k=>store[k], write:(v,k)=>{store[k]=v;return true;}},
     $httpClient: {get:(o,cb)=>{calls++;const failed=error||(failFirst&&calls===1);cb(failed ? 'offline' : null, {status:failed?503:200}, failed?'':JSON.stringify(data));}},
   };
+  if (noClearTimeout) {
+    delete context.clearTimeout;
+    context.setTimeout = (fn, ms) => setTimeout(fn, ms).unref();
+  }
   if (qx) {
     context.$task = { fetch:async()=>{calls++;if(error)throw Error('offline');return {statusCode:200,body:JSON.stringify(data)};} };
     context.$prefs = {valueForKey:k=>store[k],setValueForKey:(v,k)=>{store[k]=v;return true;}};
@@ -69,6 +73,25 @@ test('official failure is visible with retained prices',async()=>{
   const data=snapshot();data.official_status='degraded';
   const {panel}=await run({data});assert.match(panel.content,/官方核对失败/);assert.match(panel.content,/92#: 8.91/);
 });
+test('Surge without clearTimeout renders the live response and updates cache',async()=>{
+  const data=snapshot();data.items[0].price=8.95;
+  const {panel,store,calls}=await run({data,cache:snapshot(),noClearTimeout:true});
+  assert.equal(calls,1);
+  assert.match(panel.content,/92#: 8.95/);
+  assert.doesNotMatch(panel.content,/网络失败|没拿到油价数据/);
+  assert.deepEqual(JSON.parse(store.gd_fuel_cache),data);
+});
+test('current fallback prices show an orange source warning, not a failed check',async()=>{
+  const data=snapshot();data.official_status='fallback';
+  data.checked_at=new Date().toISOString().slice(0,10);
+  for (const message of ['本轮价格来自广州第三方参考源',undefined]) {
+    data.update_message=message;
+    const {panel}=await run({data});
+    assert.ok(panel.content.includes('状态：'+(message || '省发改委暂不可达，以下为广州第三方参考价')));
+    assert.doesNotMatch(panel.content,/官方核对失败|上次成功数据|超过三天/);
+    assert.equal(panel['icon-color'],'#FF9500');
+  }
+});
 test('stale verification date warns even if HTTP fetch succeeds',async()=>{
   const data=snapshot();data.checked_at='2020-01-01';
   assert.match((await run({data})).panel.content,/超过三天/);
@@ -93,4 +116,20 @@ test('older fetched snapshot cannot roll back good cache',async()=>{
   const data=snapshot();data.updated_at='2026-09-24';data.items[0].price=8.63;
   const {panel}=await run({data,cache:snapshot()});
   assert.match(panel.content,/92#: 8.91/);assert.match(panel.content,/网络失败/);
+});
+test('past adjustment notice warns as effective unverified instead of pending',async()=>{
+  const data=snapshot();data.updated_at='2026-09-24';data.checked_at='2026-09-25';
+  data.latest_notice={date:'2026-10-29',adjusted:true};
+  const {panel}=await run({data});
+  assert.match(panel.content,/最新调价：2026-10-29 24时已生效，新价尚未核实/);
+  assert.doesNotMatch(panel.content,/待生效公告/);
+  assert.equal(panel['icon-color'],'#FF9500');
+});
+test('future or today adjustment notice stays pending',async()=>{
+  const today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+  const data=snapshot();data.updated_at='2026-09-24';data.checked_at=today;
+  data.latest_notice={date:today,adjusted:true};
+  const {panel}=await run({data});
+  assert.match(panel.content,new RegExp(`待生效公告：${today}，生效前继续显示现行价`));
+  assert.equal(panel['icon-color'],'#1E90FF');
 });

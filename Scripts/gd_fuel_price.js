@@ -57,10 +57,17 @@ function formatPrice(price) {
   return Number.isFinite(n) ? n.toFixed(2) : String(price);
 }
 
-// 最新公告是“不作调整”时说明一下，免得把较早的调价日期误当成数据过期
+function chinaToday() {
+  return new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+}
+
+// 最新公告是“不作调整”或待生效/已生效未核实时给出清晰提示
 function noticeLine(data) {
   const n = data.latest_notice;
-  if (n && n.date && n.adjusted && n.date > data.updated_at) return `\n待生效公告：${n.date}，生效前继续显示现行价`;
+  if (n && n.date && n.adjusted && n.date > data.updated_at) {
+    if (n.date < chinaToday()) return `\n最新调价：${n.date} 24时已生效，新价尚未核实`;
+    return `\n待生效公告：${n.date}，生效前继续显示现行价`;
+  }
   if (!n || !n.date || n.adjusted || n.date === data.updated_at) return '';
   return `\n最新公告：${n.date} 不作调整，以上价格仍有效`;
 }
@@ -73,11 +80,15 @@ function fmt(data, note) {
   const checkedTime = Date.parse(`${data.checked_at}T00:00:00+08:00`);
   const stale = Number.isFinite(checkedTime) && Date.now() - checkedTime > 3 * 86400000
     ? '\n提醒：超过三天未成功核对，请留意更新状态' : '';
-  const health = data.official_status && data.official_status !== 'ok'
-    ? '\n状态：官方核对失败，以下为上次成功数据' : '';
+  const health = data.official_status === 'fallback'
+    ? `\n状态：${data.update_message || '省发改委暂不可达，以下为广州第三方参考价'}`
+    : data.official_status && data.official_status !== 'ok'
+      ? '\n状态：官方核对失败，以下为上次成功数据' : '';
   const reference = data.reference_state && data.reference_state !== 'synced'
     ? `\n98#：${data.reference_status}（参考日期：${data.reference_updated_at || '未知'}）` : '';
-  const warning = Boolean(stale || health || reference || note);
+  const n = data.latest_notice;
+  const effectiveUnverified = Boolean(n && n.date && n.adjusted && n.date > data.updated_at && n.date < chinaToday());
+  const warning = Boolean(stale || health || reference || effectiveUnverified || note);
   return {
     title: `${PROV}油价`,
     content: `调价日期：${data.updated_at || '未知'}` + checked + health + noticeLine(data) + '\n' + lines.join('\n') + reference + priceType + src + stale +
@@ -144,7 +155,7 @@ async function requestWithDeadline(options) {
       $.get(options),
       new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('请求超时')), 3500); })
     ]);
-  } finally { clearTimeout(timer); }
+  } finally { if (typeof clearTimeout === 'function') clearTimeout(timer); }
 }
 
 (async () => {
